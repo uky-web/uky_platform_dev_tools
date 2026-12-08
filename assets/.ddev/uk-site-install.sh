@@ -10,6 +10,7 @@ CONFIG_DIR="${PROJECT_DIR}/config/sync"
 if [ -f "${DB_DIR}/${DB_NAME}" ]; then
     echo "Reference database found. Importing..."
     ddev import-db --file="${DB_DIR}/${DB_NAME}"
+    ddev drush updb -y
     if ! [ -f "web/sites/default/settings.php" ]
       then
         echo "Generating settings.php file..."
